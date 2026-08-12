@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cohort-vis"
+version = "0.1.0"
+description = "Cohort retention matrices, heatmaps and line charts from raw event logs — forward- or backward-looking, by frequency or by ratio."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Behzad Mehrtash" }]
+requires-python = ">=3.10"
+keywords = ["cohort", "retention", "analytics", "heatmap", "pandas"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = [
+    "numpy>=1.23",
+    "pandas>=1.5",
+    "matplotlib>=3.6",
+]
+
+[project.optional-dependencies]
+dev = ["build>=1", "pytest>=7", "ruff>=0.4", "twine>=5"]
+
+[project.scripts]
+cohort-vis = "cohort_vis.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/behzad-mehrtash/cohort-vis"
+Repository = "https://github.com/behzad-mehrtash/cohort-vis"
+Issues = "https://github.com/behzad-mehrtash/cohort-vis/issues"
+Changelog = "https://github.com/behzad-mehrtash/cohort-vis/blob/main/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cohort_vis"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
